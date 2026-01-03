@@ -1,0 +1,32 @@
+{
+    "vendor_return_request": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "customer_id": true,
+            "reason": true,
+            "description": true,
+            "image_path": true,
+            "status": true,
+            "created_at": true
+        },
+        "index": {
+            "VENDOR_RETURN_REQUEST_ORDER_ID": true,
+            "VENDOR_RETURN_REQUEST_CUSTOMER_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "vendor_return_request_reason": {
+        "column": {
+            "entity_id": true,
+            "reason": true,
+            "status": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

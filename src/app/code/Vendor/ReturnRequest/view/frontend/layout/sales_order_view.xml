@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <body>
+        <referenceBlock name="sales.order.info.buttons">
+            <block class="Vendor\ReturnRequest\Block\Customer\Order\ReturnButton"
+                   name="order_request_return_button"
+                   template="Vendor_ReturnRequest::customer/order/return_button.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

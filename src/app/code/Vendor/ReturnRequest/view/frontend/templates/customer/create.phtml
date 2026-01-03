@@ -1,0 +1,60 @@
+<?php
+/** @var $block \Vendor\ReturnRequest\Block\Customer\Create */
+$order   = $block->getOrder();
+$reasons = $block->getReasons();
+?>
+<form action="<?= $block->getPostUrl() ?>"
+      method="post"
+      enctype="multipart/form-data"
+      class="form form-return-request" 
+      style="display: flex;
+    flex-direction: column;
+    gap: 10px;">
+    <?= $block->getBlockHtml('formkey') ?>
+
+    <div class="field">
+        <label><?= $block->escapeHtml(__('Order ID')) ?></label>
+        <div class="control">
+            <input type="text"
+            class="validate-no-html-tags"
+            value="<?=$block->escapeHtml( (int)$order->getIncrementId()) ?>"
+             disabled="disabled"/>
+        </div>
+    </div>
+
+    <div class="field required">
+        <label for="reason"><?= $block->escapeHtml(__('Reason')) ?></label>
+        <div class="control">
+            <select name="reason" id="reason" class="validate-no-html-tags" required="required">
+                <option value=""><?= $block->escapeHtml(__('-- Please Select --') )?></option>
+                <?php foreach ($reasons as $reason): ?>
+                    <option value="<?= $block->escapeHtml((int)$reason['value']) ?>">
+                        <?= $block->escapeHtml($reason['label']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="description"><?= $block->escapeHtml(__('Description')) ?></label>
+        <div class="control">
+            <textarea name="description" class="validate-no-html-tags" id="description"></textarea>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="image"><?= $block->escapeHtml(__('Upload Image (optional)')) ?></label>
+        <div class="control">
+            <input type="file" class="validate-no-html-tags" name="image" id="image"/>
+        </div>
+    </div>
+
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action primary">
+                <span><?= $block->escapeHtml(__('Submit Return Request')) ?></span>
+            </button>
+        </div>
+    </div>
+</form>

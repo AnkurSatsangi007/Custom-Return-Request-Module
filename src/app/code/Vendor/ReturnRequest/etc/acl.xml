@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                
+                <!-- Sales Menu Section -->
+                <resource id="Magento_Sales::sales">
+                    
+                    <!-- Return Requests Menu -->
+                    <resource id="Vendor_ReturnRequest::return_requests" title="Return Requests" sortOrder="90">
+                        <resource id="Vendor_ReturnRequest::return_requests_view" title="View Return Requests" sortOrder="10"/>
+                        <resource id="Vendor_ReturnRequest::return_requests_manage" title="Manage Return Requests" sortOrder="20">
+                            <resource id="Vendor_ReturnRequest::return_requests_save" title="Save Return Request" sortOrder="10"/>
+                            <resource id="Vendor_ReturnRequest::return_requests_delete" title="Delete Return Request" sortOrder="20"/>
+                        </resource>
+                        <resource id="Vendor_ReturnRequest::return_requests_approve" title="Approve Return Requests" sortOrder="30"/>
+                        <resource id="Vendor_ReturnRequest::return_requests_reject" title="Reject Return Requests" sortOrder="40"/>
+                    </resource>
+                    
+                    <!-- Return Reasons Menu -->
+                    <resource id="Vendor_ReturnRequest::return_requests_reason" title="Manage Return Reasons" sortOrder="91">
+                        <resource id="Vendor_ReturnRequest::reason_view" title="View Return Reasons" sortOrder="10"/>
+                        <resource id="Vendor_ReturnRequest::reason_manage" title="Manage Return Reasons" sortOrder="20">
+                            <resource id="Vendor_ReturnRequest::reason_save" title="Save Return Reason" sortOrder="10"/>
+                            <resource id="Vendor_ReturnRequest::reason_delete" title="Delete Return Reason" sortOrder="20"/>
+                        </resource>
+                    </resource>
+                    
+                </resource>
+                
+                <!-- Stores > Configuration Access -->
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Vendor_ReturnRequest::config" title="Return Request Configuration" sortOrder="100"/>
+                        </resource>
+                    </resource>
+                </resource>
+                
+            </resource>
+        </resources>
+    </acl>
+</config>

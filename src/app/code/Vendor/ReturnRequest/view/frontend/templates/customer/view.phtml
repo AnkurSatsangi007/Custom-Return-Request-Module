@@ -1,0 +1,59 @@
+<?php
+/** @var $block \Vendor\ReturnRequest\Block\Customer\View */
+
+$request = $block->getReturnRequest();
+if (!$request): ?>
+    <div class="message error">
+        <span><?= $block->escapeHtml(__('Return request not found.')) ?></span>
+    </div>
+    <a href="<?= $block->getBackUrl() ?>" class="action back">
+        <span><?= $block->escapeHtml(__('Back to My Returns')) ?></span>
+    </a>
+    <?php return; ?>
+<?php endif; ?>
+
+<div class="return-request-view">
+
+    <div class="box box-information">
+        <div class="box-title">
+            <strong><?= $block->escapeHtml(__('Request Information')) ?></strong>
+        </div>
+        <div class="box-content">
+            <p><strong><?= $block->escapeHtml(__('Order ID:')) ?></strong>
+                <?= (int)$request->getOrderId() ?></p>
+
+            <p><strong><?= $block->escapeHtml(__('Reason:')) ?></strong>
+                <?= $block->escapeHtml($request->getReason()) ?></p>
+
+            <p><strong><?= $block->escapeHtml(__('Description:')) ?></strong><br/>
+                <?= nl2br($block->escapeHtml($request->getDescription())) ?></p>
+
+            <p><strong><?= $block->escapeHtml(__('Status:')) ?></strong>
+                <?= $block->escapeHtml($request->getStatus()) ?></p>
+
+            <p><strong><?= $block->escapeHtml(__('Created At:')) ?></strong>
+                <?= $block->escapeHtml($request->getCreatedAt()) ?></p>
+        </div>
+    </div>
+
+    <?php if ($block->getImageUrl()): ?>
+        <div class="box box-image">
+            <div class="box-title">
+                <strong><?= $block->escapeHtml(__('Attached Image')) ?></strong>
+            </div>
+            <div class="box-content">
+                <img src="<?= $block->escapeUrl($block->getImageUrl()) ?>"
+                     alt="<?= $block->escapeHtml(__('Return image')) ?>"
+                     style="max-width: 300px; height: auto;"/>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <div class="actions-toolbar">
+        <div class="primary">
+            <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>" class="action secondary">
+                <span><?= $block->escapeHtml(__('Back to My Returns')) ?></span>
+            </a>
+        </div>
+    </div>
+</div>

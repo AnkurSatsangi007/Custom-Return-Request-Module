@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <!-- General config -->
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">reason_form.reason_form_data_source</item>
+            <item name="deps" xsi:type="string">reason_form.reason_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Return Reason</item>
+        <item name="config" xsi:type="array">
+            <item name="dataScope" xsi:type="string">data</item>
+            <item name="namespace" xsi:type="string">reason_form</item>
+        </item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+
+    <settings>
+        <buttons>
+            <button name="back" class="Vendor\ReturnRequest\Block\Adminhtml\Reason\Edit\Button\BackButton"/>
+            <button name="save" class="Vendor\ReturnRequest\Block\Adminhtml\Reason\Edit\Button\SaveButton"/>
+        </buttons>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>reason_form.reason_form_data_source</dep>
+        </deps>
+    </settings>
+
+    <!-- Data source -->
+    <dataSource name="reason_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="returnrequest/reason/save"/>
+        </settings>
+
+        <dataProvider class="Vendor\ReturnRequest\Model\ReasonFormDataProvider"
+                      name="reason_form_data_source">
+            <settings>
+                <requestFieldName>entity_id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <!-- Fieldset -->
+    <fieldset name="reason_details">
+        <argument name="data" xsi:type="array">
+            <item name="config" xsi:type="array">
+                <item name="collapsible" xsi:type="boolean">true</item>
+                <item name="label" xsi:type="string" translate="true">Reason Details</item>
+                <item name="sortOrder" xsi:type="number">20</item>
+            </item>
+        </argument>
+
+        <!-- Hidden entity_id -->
+        <field name="entity_id">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="visible" xsi:type="boolean">false</item>
+                    <item name="dataScope" xsi:type="string">entity_id</item>
+                </item>
+            </argument>
+        </field>
+
+        <!-- Reason (textarea) -->
+        <field name="reason">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Reason</item>
+                    <item name="formElement" xsi:type="string">textarea</item>
+                    <item name="source" xsi:type="string">reason</item>
+                    <item name="dataScope" xsi:type="string">reason</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+
+        <!-- Status (select) -->
+        <field name="status">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">select</item>
+                    <item name="label" xsi:type="string" translate="true">Status</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="source" xsi:type="string">reason</item>
+                    <item name="dataScope" xsi:type="string">status</item>
+                    <item name="options" xsi:type="array">
+                        <item name="new" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">New</item>
+                            <item name="value" xsi:type="string">new</item>
+                        </item>
+                        <item name="active" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Active</item>
+                            <item name="value" xsi:type="string">active</item>
+                        </item>
+                        <item name="inactive" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Inactive</item>
+                            <item name="value" xsi:type="string">inactive</item>
+                        </item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+    </fieldset>
+</form>

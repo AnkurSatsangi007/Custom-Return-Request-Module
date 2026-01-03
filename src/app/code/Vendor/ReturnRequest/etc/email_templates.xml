@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    
+    <!-- Admin Notification Template - Frontend Area -->
+    <template id="returnrequest_email_admin_notification"
+              label="Return Request - Admin Notification"
+              file="admin_notification.html"
+              type="html"
+              module="Vendor_ReturnRequest"
+              area="frontend"/>
+    
+    <!-- Customer Notification Template - Frontend Area -->
+    <template id="returnrequest_email_customer_notification"
+              label="Return Request - Customer Notification"
+              file="customer_notification.html"
+              type="html"
+              module="Vendor_ReturnRequest"
+              area="frontend"/>
+</config>

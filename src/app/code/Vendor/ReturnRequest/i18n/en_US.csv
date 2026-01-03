@@ -1,0 +1,100 @@
+Back,Back
+Save,Save
+"We can't find a reason to delete.","We can't find a reason to delete."
+"The reason has been deleted.","The reason has been deleted."
+"This reason no longer exists.","This reason no longer exists."
+"Edit Reason","Edit Reason"
+"New Reason","New Reason"
+"Return Reasons","Return Reasons"
+"A total of %1 record(s) have been deleted.","A total of %1 record(s) have been deleted."
+"No records were deleted.","No records were deleted."
+"Reason saved.","Reason saved."
+"This request no longer exists.","This request no longer exists."
+"Edit Return Request","Edit Return Request"
+"View Return Request","View Return Request"
+"Return Requests","Return Requests"
+"Please correct the data sent.","Please correct the data sent."
+"Return request with ID %1 no longer exists.","Return request with ID %1 no longer exists."
+"[ID: %1] %2","[ID: %1] %2"
+"A total of %1 record(s) have been approved.","A total of %1 record(s) have been approved."
+"A total of %1 record(s) have been rejected.","A total of %1 record(s) have been rejected."
+"Return request saved.","Return request saved."
+"You have already created a return request for this order.","You have already created a return request for this order."
+"Request Return","Request Return"
+"My Returns","My Returns"
+"Your return request has been submitted.","Your return request has been submitted."
+"An error occurred while saving the request.","An error occurred while saving the request."
+"Return Request #%1","Return Request #%1"
+"Could not save reason: %1","Could not save reason: %1"
+"Reason with ID ""%1"" does not exist.","Reason with ID ""%1"" does not exist."
+"Could not delete reason: %1","Could not delete reason: %1"
+"Could not save return request: %1","Could not save return request: %1"
+"Return request with ID ""%1"" does not exist.","Return request with ID ""%1"" does not exist."
+"Could not delete return request: %1","Could not delete return request: %1"
+Edit,Edit
+Delete,Delete
+"Delete ""%1""","Delete ""%1"""
+"Are you sure you want to delete the reason ""%1""?","Are you sure you want to delete the reason ""%1""?"
+"Order ID","Order ID"
+Reason,Reason
+"-- Please Select --","-- Please Select --"
+Description,Description
+"Upload Image (optional)","Upload Image (optional)"
+"Submit Return Request","Submit Return Request"
+"Return ID","Return ID"
+Status,Status
+"Created At","Created At"
+Action,Action
+View,View
+"Return request not found.","Return request not found."
+"Back to My Returns","Back to My Returns"
+"Request Information","Request Information"
+"Order ID:","Order ID:"
+Reason:,Reason:
+Description:,Description:
+Status:,Status:
+"Created At:","Created At:"
+"Attached Image","Attached Image"
+"Return image","Return image"
+"Return Management","Return Management"
+"Return Request","Return Request"
+"General Settings","General Settings"
+"Configure the Return Request feature.","Configure the Return Request feature."
+"Enable Return Request","Enable Return Request"
+"Enable or disable the Return Request module.","Enable or disable the Return Request module."
+"Return Reason","Return Reason"
+"Reason Details","Reason Details"
+New,New
+Active,Active
+Inactive,Inactive
+"Request Details","Request Details"
+Customer,Customer
+Approved,Approved
+Rejected,Rejected
+Approve,Approve
+"
+                                Approve requests
+                            ","
+                                Approve requests
+                            "
+"
+                                Are you sure you want to approve selected return requests?
+                            ","
+                                Are you sure you want to approve selected return requests?
+                            "
+Reject,Reject
+"
+                                Reject requests
+                            ","
+                                Reject requests
+                            "
+"
+                                Are you sure you want to reject selected return requests?
+                            ","
+                                Are you sure you want to reject selected return requests?
+                            "
+ID,ID
+"Customer ID","Customer ID"
+"Add New Reason","Add New Reason"
+From,From
+To,To

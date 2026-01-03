@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <returnrequest>
+            <general>
+                <enabled>1</enabled>
+                <allowed_days>3</allowed_days>
+            </general>
+            <email>
+                <enabled>1</enabled>
+                <recipient>sales</recipient>
+                <sender>sales</sender>
+                <template>return_request_admin_notification</template>
+                <customer_notification>1</customer_notification>
+                <customer_template>return_request_customer_notification</customer_template>
+            </email>
+        </returnrequest>
+    </default>
+</config>

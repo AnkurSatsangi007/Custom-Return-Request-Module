@@ -1,0 +1,77 @@
+<!--@subject Your Return Request #{{var return_id}} Status Update @-->
+<!--@vars
+{"var return_id":"Return Request ID",
+"var order_id":"Order ID",
+"var order_increment_id":"Order Increment ID",
+"var customer_name":"Customer Name",
+"var reason":"Return Reason",
+"var status":"Status",
+"var status_comment":"Status Comment",
+"var updated_at":"Updated Date",
+"var view_url":"View URL",
+"var store_name":"Store Name"}
+@-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello %1," customer_name=$customer_name}}</p>
+            <p>
+                {{trans "Your return request for Order #%1 has been updated." order_increment_id=$order_increment_id}}
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td class="email-information">
+            <h3>{{trans "Return Request Information"}}</h3>
+            <table class="order-details">
+                <tbody>
+                    <tr>
+                        <th>{{trans "Return ID:"}}</th>
+                        <td>{{var return_id}}</td>
+                    </tr>
+                    <tr>
+                        <th>{{trans "Order ID:"}}</th>
+                        <td>#{{var order_increment_id}}</td>
+                    </tr>
+                    <tr>
+                        <th>{{trans "Reason:"}}</th>
+                        <td>{{var reason}}</td>
+                    </tr>
+                    <tr>
+                        <th>{{trans "Current Status:"}}</th>
+                        <td><strong>{{var status}}</strong></td>
+                    </tr>
+                    {{depend status_comment}}
+                    <tr>
+                        <th>{{trans "Comment:"}}</th>
+                        <td>{{var status_comment}}</td>
+                    </tr>
+                    {{/depend}}
+                    <tr>
+                        <th>{{trans "Updated On:"}}</th>
+                        <td>{{var updated_at}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td class="email-action">
+            <p style="margin-top: 20px;">
+                <a href="{{var view_url}}" style="background-color: #1979c3; color: #ffffff; padding: 10px 20px; text-decoration: none; display: inline-block; border-radius: 3px;">
+                    {{trans "View Return Request"}}
+                </a>
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td class="email-note">
+            <p>{{trans "If you have any questions, please contact our customer support."}}</p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,34 @@
+<?php
+/** @var $block \Vendor\ReturnRequest\Block\Customer\Listing */
+$collection = $block->getReturnRequests();
+?>
+<div class="table-wrapper returns">
+    <table class="data table">
+        <thead>
+        <tr>
+            <th><?= $block->escapeHtml(__('Return ID')) ?></th>
+            <th><?= $block->escapeHtml(__('Order ID')) ?></th>
+            <th><?= $block->escapeHtml(__('Reason')) ?></th>
+            <th><?= $block->escapeHtml(__('Status')) ?></th>
+            <th><?= $block->escapeHtml(__('Created At')) ?></th>
+            <th><?= $block->escapeHtml(__('Action')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($collection as $item): ?>
+            <tr>
+                <td><?= $block->escapeHtml((int)$item->getId()) ?></td>
+                <td><?= $block->escapeHtml((int)$item->getOrderId()) ?></td>
+                <td><?= $block->escapeHtml($item->getReason()) ?></td>
+                <td><?= $block->escapeHtml($item->getStatus()) ?></td>
+                <td><?= $block->escapeHtml($item->getCreatedAt()) ?></td>
+                <td>
+                    <a href="<?= $block->escapeUrl($block->getViewUrl($item)) ?>">
+                        <?= $block->escapeHtml(__('View')) ?>
+                    </a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>

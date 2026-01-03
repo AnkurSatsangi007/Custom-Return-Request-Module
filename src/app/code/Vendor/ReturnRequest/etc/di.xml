@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Vendor\ReturnRequest\Api\ReturnRequestRepositoryInterface"
+            type="Vendor\ReturnRequest\Model\ReturnRequestRepository"/>
+    <preference for="Vendor\ReturnRequest\Api\ReasonRepositoryInterface"
+            type="Vendor\ReturnRequest\Model\ReasonRepository"/>
+
+    <preference for="Vendor\ReturnRequest\Api\Data\ReturnRequestInterface"
+            type="Vendor\ReturnRequest\Model\ReturnRequest"/>
+    <preference for="Vendor\ReturnRequest\Api\Data\ReasonInterface"
+            type="Vendor\ReturnRequest\Model\Reason"/>
+        <!-- Virtual grid collection, using your existing resource model -->
+    <virtualType name="Vendor\ReturnRequest\Model\ResourceModel\Reason\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">vendor_return_request_reason</argument>
+            <argument name="resourceModel" xsi:type="string">
+                Vendor\ReturnRequest\Model\ResourceModel\Reason
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Map datasource name to this collection -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="reason_listing_data_source" xsi:type="string">
+                    Vendor\ReturnRequest\Model\ResourceModel\Reason\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="Vendor\ReturnRequest\Model\ResourceModel\ReturnRequest\Grid\Collection"
+             type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">vendor_return_request</argument>
+            <argument name="resourceModel" xsi:type="string">
+                Vendor\ReturnRequest\Model\ResourceModel\ReturnRequest
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="return_request_listing_data_source" xsi:type="string">
+                    Vendor\ReturnRequest\Model\ResourceModel\ReturnRequest\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    
+</config>

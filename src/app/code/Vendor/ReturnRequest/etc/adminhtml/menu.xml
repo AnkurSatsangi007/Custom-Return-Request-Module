@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Vendor_ReturnRequest::return_requests"
+             title="Return Requests"
+             parent="Magento_Sales::sales"
+             module="Vendor_ReturnRequest"
+             sortOrder="90"
+             resource="Vendor_ReturnRequest::return_requests"
+             action="returnrequest/returnrequest/index"/>
+        <add id="Vendor_ReturnRequest::return_requests_reason"
+             title="Manage Return Requests Reason"
+             parent="Magento_Sales::sales"
+             module="Vendor_ReturnRequest"
+             sortOrder="90"
+             resource="Vendor_ReturnRequest::return_requests_reason"
+             action="returnrequest/reason/index"/>
+    </menu>
+</config>

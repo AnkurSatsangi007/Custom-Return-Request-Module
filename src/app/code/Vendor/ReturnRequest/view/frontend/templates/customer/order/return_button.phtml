@@ -1,0 +1,43 @@
+<?php
+/**
+ * @var \Vendor\ReturnRequest\Block\Customer\Order\ReturnButton $block
+ */
+?>
+
+<?php if ($block->canShow()): ?>
+    <div class="return-request-button">
+        <a href="<?= $block->escapeUrl($block->getCreateUrl()) ?>" 
+           class="action primary" 
+           title="<?= $block->escapeHtmlAttr(__('Request Return')) ?>">
+            <span><?= $block->escapeHtml(__('Request Return')) ?></span>
+        </a>
+        
+        <?php if ($block->getRemainingDays() !== null && $block->getRemainingDays() <= 7): ?>
+            <div class="return-expiry-notice">
+                <span class="notice-icon">⏰</span>
+                <span class="notice-text"><?= $block->escapeHtml($block->getExpiryMessage()) ?></span>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <style>
+        .return-request-button {
+            margin: 10px 0;
+        }
+        .return-expiry-notice {
+            margin-top: 5px;
+            padding: 8px 12px;
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #856404;
+        }
+        .return-expiry-notice .notice-icon {
+            margin-right: 5px;
+        }
+        .return-expiry-notice .notice-text {
+            font-weight: 500;
+        }
+    </style>
+<?php endif; ?>

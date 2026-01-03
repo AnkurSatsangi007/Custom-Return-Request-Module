@@ -1,0 +1,137 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- Custom tab -->
+        <tab id="vendor_returnrequest_tab"
+             translate="label"
+             sortOrder="900"
+             class="vendor-returnrequest-tab">
+            <label>Return Management</label>
+        </tab>
+
+        <section id="returnrequest"
+                 translate="label"
+                 sortOrder="10"
+                 showInDefault="1"
+                 showInWebsite="1"
+                 showInStore="1">
+
+            <label>Return Request</label>
+            <tab>vendor_returnrequest_tab</tab>
+            <resource>Vendor_ReturnRequest::config</resource>
+
+            <!-- General Settings Group -->
+            <group id="general"
+                   translate="label comment"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+
+                <label>General Settings</label>
+                <comment>Configure the Return Request feature.</comment>
+
+                <field id="enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Enable Return Request</label>
+                    <comment>Enable or disable the Return Request module.</comment>
+                    <tooltip>When disabled, customers cannot submit new return requests.</tooltip>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>returnrequest/general/enabled</config_path>
+                </field>
+
+                <field id="allowed_days"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Return Period (Days)</label>
+                    <comment>Number of days after order delivery within which returns are allowed. Leave empty for unlimited.</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <config_path>returnrequest/general/allowed_days</config_path>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+            </group>
+
+            <!-- Email Settings Group -->
+            <group id="email"
+                   translate="label comment"
+                   sortOrder="20"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+
+                <label>Email Notifications</label>
+                <comment><![CDATA[Configure email notifications for return requests. Email settings are managed in <strong>Stores > Configuration > General > Store Email Addresses</strong>.]]></comment>
+
+                <field id="enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Enable Admin Notification</label>
+                    <comment>Send email notification when a new return request is submitted.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>returnrequest/email/enabled</config_path>
+                </field>
+
+                <field id="recipient"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Send Admin Email To</label>
+                    <comment>Select which email address will receive admin notifications.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <config_path>returnrequest/email/recipient</config_path>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="sender"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Email Sender</label>
+                    <comment>Select the sender identity for email notifications.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <config_path>returnrequest/email/sender</config_path>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="admin_notification" translate="label comment" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Admin Email Template</label>
+                    <comment>Email template for admin notifications.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+            </group>
+
+        </section>
+
+    </system>
+</config>
